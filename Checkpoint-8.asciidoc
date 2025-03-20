@@ -1,0 +1,891 @@
+= Documentación Checkpoint 8 
+// :toc: left
+:toc: 
+:toc-title: Tabla de contenidos
+:toclevels: 1
+:source-highlighter: highlight.js
+:highlightjs-theme: atom-one-dark
+
+
+== ¿Qué tipo de bucles hay en JS?
+
+Los bucles son una estructura de control que permiten ejecutar un bloque de código una y otra vez mientras se cumpla una condición. Permiten automatizar tareas repetitivas, es decir,  permiten repetir tareas evitando la repetición de código, esto hace que el código sea más eficiente, limpio y fácil de mantener.
+
+El bucle funciona de la siguiente manera: primero comprueba si se cumple una condición (`true`) o no (`false`). Hasta que no se cumpla la condición, se iterará sobre un bloque de código (instrucción) y se modificará la variable que se emplea para verificar la condición (expresión de actualización). Comúnmente se suele emplear un contador en la condición, por ejemplo, si queremos que se itere sobre el bloque 4 veces, se establecerá  un contador que comience en 0 y en la expresión de actualización se comprobara que sea menor que 4. Cuando el contador llegue a 4 la condición será falsa y continuará con el resto de código. 
+
+image::https://sfpdesarrolloweb.wordpress.com/wp-content/uploads/2020/01/js2502.jpg?w=532[EsquemaBucle,400,align="center"]
+
+Existen diferentes tipos de bucles, y cada uno ofrece una manera distinta para determinar los puntos de inicio y finalización del bucle. Tipos de bucles en JavaScript:
+
+==== 1. `for`
+
+Es uno de los bucles más comunes y se usa cuando se sabe cuantas veces hay que repetir un bloque de código.
+
+Sintaxis:
+
+[source,javaScript]
+----
+    for (inicialización; condición; actualización) {
+        // código ejecutado mientras se cumpla la condición
+    }
+----
+
+* **inicialización**: se declara la variable (el contador) y se ejecuta una única vez antes de comenzar el bucle
+* **condición**: se evalúa antes de cada iteración, si se cumple la condición, se ejecuta el código dentro del bucle, si no, se detiene el bucle y continua con el resto del código. 
+* **actualización**: se ejecuta al finalizar la iteración, determina el cambio que se le hace a las variables de control.
+
+Ejemplo:
+
+[source,javaScript]
+----
+    for (let i = 0; i < 3; , i++) {
+        console.log(i);
+    }
+    
+    //  0
+    //  1
+    //  2
+----
+==== 2. `for...in`
+
+
+Sintaxis:
+
+[source,javaScript]
+----
+    for (let propiedad in objeto) {
+        // código ejecutado por cada propiedad
+    }
+----
+
+Ejemplo:
+
+[source,javaScript]
+----
+    const coche = {
+        marca: 'ford',
+        color: 'rojo',
+        año: 2015
+    };
+
+    for (let prop in coche) {
+        console.log(`${prop}: ${coche[prop]}`)
+    }
+    
+    //  marca: ford
+    //  color: rojo
+    //  año: 2015
+----
+
+==== 3. `for...of`
+
+Este tipo de bucle se emplea par iterar sobre los valores de un objeto iterable, como puede ser un array o un set. Es una forma clara de recorrer los arrays.
+
+Sintaxis:
+
+[source,javaScript]
+----
+    for (let valor in array) {
+        // código ejecutado por cada valor
+    }
+----
+
+Ejemplo:
+
+[source,javaScript]
+----
+    const pueblos = ['Donostia', 'Bilbo', 'Gasteiz'];
+
+    for (let pueblo of pueblos) {
+        console.log(pueblo)
+    }
+    
+    //  Donostia
+    //  Bilbo
+    //  Gasteiz
+----
+
+==== 4. `while`
+
+En este caso, el bloque de código se ejecuta **mientras**  se cumpla una condición. La diferencia del bucle `while` con `for`, es que en el primero, no es necesario inicializar variables ni actualizar su valor dentro del bucle. Este tipo de bucle se utiliza cuando no se sabe cuántas veces se necesita iterar el bloque de código, pero quieres que se cumpla mientras se cumple la condición.
+
+Sintaxis:
+
+[source,javaScript]
+----
+    while(condición) {
+        // código ejecutado mientras se cumpla la condición
+    }
+----
+
+Ejemplo:
+
+[source,javaScript]
+----
+    let i = 0;
+    while (i < 3){
+        console.log(i);
+        i++;
+    }
+
+    //  0
+    //  1
+    //  2
+----
+
+==== 5. `do...while`
+
+Este tipo de bucle es similar a `while`con la diferencia de que el código se ejecuta por lo menos una vez. Antes de comprobar la condición, se ejecuta el bloque una vez, a partir de entonces se comprueba la condición y se ejecuta el bloque solo cuándo se cumple la condición. Se utiliza cuando se quiere ejecutar el código al menos una vez aunque la condición no se cumpla. 
+
+Sintaxis:
+
+[source,javaScript]
+----
+    do {
+    // código que se ejecuta por lo menos una vez
+    } while (condición);
+----
+
+Ejemplo:
+
+[source,javaScript]
+----
+    let i = 0;
+    do {
+        console.log(i);
+        i++;
+    } while (i < 3);
+
+    //  0
+    //  1
+    //  2
+----
+
+==== Tabla resumen:
+
+|===
+| Bucle | Sintaxis | Cuándo usarlo 
+| `for` 
+| `for (inicialización; condición; actualización)` 
+| Se sabe cuántas veces se va a repetir el código 
+
+
+| `for...in` 
+| `for (propiedad in objeto)` 
+| Iterar sobre el código con cada propiedad del **objeto** 
+
+| `for...of`|
+ `for (valor of array)` 
+ | Recorrer los elementos de un **array** 
+
+| `while` 
+| `while (condición)` 
+| Repetir mientras se cumpla la condición 
+
+| `do...while` 
+| `do { ... } while (condición)` 
+| Se quiere ejecutar el código al menos una vez 
+
+|===
+
+== ¿Cuáles son las diferencias entre const, let y var?
+`const`, `let` y `var` son las tres opciones que ofrece JavaScript para declarar variables, es decir, para almacenar valores. Cada tip tiene diferentes alcances y comportamientos. 
+
+==== `const`
+
+Esta palabra se utiliza para declarar constantes. Lo que significa que este tipo de datos no puede ser reasignado una vez se haya declarado. Son muy útiles cuando se quiere trabajar con valores que no deben cambiar, por ejemplo con constantes matemáticas.
+
+[source, javaScript]
+----
+const pi = 3.14;
+pi = 1; // dará error, no se pueden reasignar valores constates
+----
+
+Sin embargo, si se declara un objeto o un array con `const`, se pueden modificar las propiedades dentro del objeto o array, pero no se puede reasignar la propia variable. Ejemplo:
+
+[source, javaScript]
+----
+const coche = {
+    marca: 'ford',
+    color: 'rojo'
+};
+
+coche.marca = 'opel' // está permitido
+
+coche = {       // no está permitido reasignar la variable
+    marca: 'bmw',
+    color: 'blanco'
+};
+----
+
+Este tipo de variables trabajan en ámbito de bloque, es decir, la variable es accesible en el contexto de bloque (ej. dentro de una función o un bucle). Ejemplo:
+
+[source, javaScript]
+----
+var num = 10;
+if (num > 5){
+    const x = 20; 
+    console.log(x); // 20
+}
+
+console.log(num); // 10
+console.log(x); // Error: x no esta definido en este contexto
+----
+
+==== `var`
+
+Es la forma más flexible para declarar una variable. Permite declarar una variable con el mismo nombre varias veces y reasignar el valor. Ejemplo:
+
+[source, javaScript]
+----
+var num = 10;
+var num = 15; // se permite repetir la declaración de la variable
+num = 20; // se puede cambiar el valor de la variable
+----
+
+Este tipo de variables tienen un ámbito de función o global, es decir, la variable declarada con `var` está disponible en toda la función. Esto puede ser una desventaja, ya que, como se ve en el siguiente ejemplo, puede dar resultados inesperados si se reutilizan los nombres de variables. 
+
+[source, javaScript]
+----
+function ejemplo() {
+    var num = 10;
+    if (true){
+        var num = 15; // se vuelve a declarar una variable con el mismo nombre
+    }
+
+    console.log(num); // 15. se toma la última variable declarada
+}
+----
+
+==== `let`
+
+Las variables declaradas con `let` permiten la reasignación de valores pero *no* la redefinición de variables. Ejemplo:
+
+[source, javaScript]
+----
+let num = 10;
+let num = 15; // NO  se permite
+num = 20; // se puede cambiar el valor de la variable
+----
+
+Al igual que `const`, funcionan en ámbito de bloque, por lo que se puede redefinir la variable dentro de distintos bloques. Ejemplo:
+
+[source, javaScript]
+----
+function ejemplo() {
+    let num = 10;
+    if (true){
+        let num = 15; // la variable es diferente a la anterior
+        console.log(num); //15
+    }
+    console.log(num); // 10
+}
+----
+
+==== Tabla resumen:
+
+|===
+| Tipo  | Ámbito | Reasignación | Redefinición
+| `const` 
+| Bloque
+| &#10005;
+| &#10005;
+
+| `var`
+| Fución o global
+| &#10003;
+| &#10003;
+
+| `let` 
+| Bloque
+| &#10003;
+| &#10005;
+|===
+
+== ¿Qué es una función de flecha?
+Una función de flecha es una manera más moderna y legible para escribir funciones. La sintaxis es más corta y limpia que en las funciones tradicionales y semánticamente son más claras, lo que ayuda a evitar errores. Para indicar la función se utiliza una flecha: `=>`.
+
+Sintaxis:
+
+[source, javaScript]
+----
+const nombreFuncion = (parametros) => {
+    // código de la función
+    return valor;
+}
+----
+
+Ejemplo función en una línea:
+
+[source, javaScript]
+----
+const greeting = (nombre) => return `Hola, ${nombre}`;
+
+console.log(greeting('Ainhoa')); // Hola, Ainhoa
+----
+
+Una diferencia importante es el comportamiento de `this`. Las funciones de flecha *no* tienen su propio `this`, heredan el valor del contexto en el que se crean. Ejemplo:
+
+Función tradicional:
+[source, javaScript]
+----
+function Persona(nombre) {
+  this.nombre = nombre;
+  
+  setTimeout(function() {
+    console.log(this.nombre);  // 'this' se refiere al objeto global, no a la persona
+  }, 1000);
+}
+
+const persona1 = new Persona('Ainhoa'); // undefined
+----
+
+Función flecha:
+[source, javaScript]
+----
+function Persona(nombre) {
+  this.nombre = nombre;
+  
+  setTimeout(() => {
+    console.log(this.nombre);  // 'this' se refiere al contexto de la función Persona
+  }, 1000);
+}
+
+const persona1 = new Persona('Ainhoa'); // Ainhoa
+----
+
+Otra diferencia con las funciones tradicionales es que no tienen el objeto `arguments`, lo que puede ser un inconveniente cuando se necesita acceder a los argumentos dentro de la función. No obstante, se puede utilizar `...` para acceder a los argumentos. Ejemplo:
+
+Función tradicional:
+[source, javaScript]
+----
+const suma = () => {
+  console.log(arguments);  // Error: arguments no definido
+};
+
+suma(1, 2, 3);
+
+----
+
+Función flecha:
+[source, javaScript]
+----
+const suma = (...args) => {
+  console.log(args);  // [1, 2, 3]
+};
+
+suma(1, 2, 3);
+----
+
+== ¿Qué es la deconstrucción de variables?
+
+La deconstrucción de variable es una manera más sencilla y clara de extraer valores de objetos o arrays.  En vez de iterar sobre el objeto o array para acceder a cada propiedad, permite hacer esto de manera directa en una única línea de código. 
+
+Ejemplo deconstrucción de array:
+
+[source, javaScript]
+----
+const array = [4, 2, 7];
+const [x, y, z] = array;
+console.log(x); // 4
+console.log(y); // 2
+console.log(z); // 7
+----
+
+En el caso de que no se quieran asignar todos los valores, es posible omitir algunos usando comas vacías:
+
+[source, javaScript]
+----
+const array = [4, 2, 7];
+const [x, , z] = array; // se omite el segundo elemento del array
+
+console.log(x); // 4
+console.log(z); // 7
+----
+
+Por otro lado, también se puede emplear el operador `rest` (`...`), para agrupar los valores en una nueva variable (por ejemplo, un array). Ejemplo:
+
+[source, javaScript]
+----
+const colores = ['rojo', 'verde', 'azul', 'amarillo'];
+const [primero, ...resto] = colores;
+
+console.log(primero); // rojo
+console.log(resto);   // ['verde', 'azul', 'amarillo']
+----
+
+Ejemplo deconstrucción objeto:
+
+[source, javaScript]
+----
+const usuario = {
+    numCuenta: 456,
+    nombre: 'Ainhoa',
+    balance: 1257
+}
+
+const {numCuenta, nombre, balance} = usuario;
+console.log(numCuenta;); // 456
+console.log(nombre;); // Ainhoa
+console.log(balance); // 1257
+----
+
+En cuanto a los objetos anidadados, se puede realizar la deconstrucción de la siguiente manera:
+
+[source, javaScript]
+----
+const persona = {
+  nombre: 'Ainhoa',
+  direccion: {
+    provincia: 'Gipuzkoa',
+    ciudad: 'Donostia'
+  }
+};
+
+const { nombre, direccion: { provincia, ciudad } } = persona;
+
+console.log(nombre); // Ainhoa
+console.log(calle);  // Gipuzkoa
+console.log(ciudad); // Donostia
+----
+
+La deconstrucción de variables es muy útil para introducción objetos como parámetros en las funciones. Es importante que los nombres de los parámetros de la función coincidan con el de las variables del objeto.  Ejemplo:
+
+[source, javaScript]
+----
+const usuario = {
+  nombre: 'Ainhoa',
+  edad: 28,
+  ciudad: 'Donostia'
+};
+
+function saludo({ nombre, ciudad }) {  
+  console.log(`Hola, soy ${nombre} y vivo en ${ciudad}`);
+}
+
+saludo(usuario); // Hola, soy Ainhoa y vivo en Donostia
+----
+
+== ¿Qué hace el operador de extensión en JS?
+
+El operador de extensión o spread permite trabajar con arrays y objetos. Este operador se usa para copiar o combinar arrays u objetos de manera eficiente.
+
+* Combinar arrays: 
+
+[source, javaScript]
+----
+const array1 = [1, 2, 3];
+const array2 = [4, 5, 6];
+
+array1.push(...array2);
+console.log(array1); // [1, 2, 3, 4, 5, 6]
+----
+
+* Copiar arrays. 
+
+En este caso, si se copia un array directamente en otra variable, cuando se modifica el array copiado también se cambia el original. Sin embargo, usando el operador de extensión, se puede copiar un array en una variable y se consigue que la copia y la original tengan comportamientos independientes.
+
+Copia *sin* `...`:
+
+[source, javaScript]
+----
+const array1 = [1, 2, 3, 4];
+const array2 = array1;
+array2.push(5);
+console.log(array1); // [1, 2, 3, 4, 5]
+console.log(array2); // [1, 2, 3, 4, 5]
+----
+
+Copia *con* `...`:
+
+[source, javaScript]
+----
+const array1 = [1, 2, 3, 4];
+const array2 = [...array1]; // [1, 2, 3, 4]
+array2.push(5);
+console.log(array1); // [1, 2, 3, 4]
+console.log(array2); // [1, 2, 3, 4, 5]
+----
+
+* Expansión de arrays en funciones
+
+A la hora de pasar un array a una función, si se pasa directamente el nombre del array, la función iterará sobre el array cogiendo un único elemento del array. Por lo tanto, para pasar todos los elementos, se utiliza el operador de extensión
+
+Función *sin* `...`:
+
+[source, javaScript]
+----
+const numeros = [1, 2, 3];
+
+function suma(a, b, c) {
+    console.log(a) // [1, 2, 3]
+    console.log(b) // undefined
+    console.log(c) // undefined
+  return a + b + c;
+}
+
+console.log(suma(numeros)); // 1,2,3 undefined undefined
+----
+
+Función *con* `...`:
+
+[source, javaScript]
+----
+const numeros = [1, 2, 3];
+
+function suma(a, b, c) {
+    console.log(a) // 1
+    console.log(b) // 2
+    console.log(c) // 3
+  return a + b + c;
+}
+
+console.log(suma(...numeros)); // 6
+----
+
+* Actualizar propiedades de objeto
+
+En el caso de los *objetos*, el operador de extensión tiene las mismas funcionalidades de copiar y combinar. No obstante, también se puede usar el operador para actualizar las propiedades de un objeto sin modificar el objeto original. 
+
+[source, javaScript]
+----
+const usuario = { nombre: 'Ainhoa', edad: 28 };
+const usuarioActualizado = { ...usuario, edad: 31 };
+
+console.log(usuario);           // { nombre: 'Ainhoa', edad: 28 }
+console.log(usuarioActualizado); // { nombre: 'Ainhoa', edad: 31 }
+----
+
+==== Tabla resumen:
+
+|===
+| Caso  | Sintaxis | Objetivo
+| Copiar array
+| `const copia = [...array]``;
+| Crear copia independiente de un array
+
+
+| Combinar array
+| `const combinado = [...a, ...b];`
+| Combinar dos arrays
+
+
+| Expandir Array en función	
+| `func(...array);`
+| Mandar todos los valores del array como parámetros
+
+
+| Copiar objeto
+| `const copia = {...objeto}``;
+| Crear copia independiente de un objeto
+
+
+| Combinar objeto
+| `const combinado = {...objeto1, ...objeto2};`
+| Combinar dos objetos
+
+| Actualizar propiedades de un objeto	
+| `const actualizado = {...objeto, nuevaPropiedad: valor};`
+| Actualizar propiedades sin modificar objeto original
+
+|===
+
+== ¿Qué es la programación orientada a objetos?
+
+La programación orientada a objetos (POO o OOP) modelo de programación en el que el diseño de software se organiza alrededor de objetos, en vez de usar funciones y lógica. Estos objetos combinan datos y funciones (métodos) en una sola estructura; esto facilita la organización, el mantenimiento y la reutilización de código. 
+
+image::https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRUmef4ndHOF13hvjVD2UgF5ZdomC1Whnv7Ryc--7tzf6ppE708[EsquemaOOP,200,align="center"]
+
+Principales características de la POO:
+
+* Abstracción: oculta los detalles complejos y muestra solo la información necesaria
+* Encapsulación: agrupa los datos y funciones en una misma estructura
+* Herencia: se pueden crear nuevas clases a partir de clases ya existentes, reutilizando código
+* Polimorfismo: una misma función puede comportarse de diferentes maneras dependiendo del tipo de objeto y contexto
+
+Principales conceptos de la POO:
+
+==== *Clases*
+
+Una clase es una plantilla para crear objetos. Aquí se definen las propiedades y métodos que tienen los objetos. En el siguiente ejemplo se muestra la clase `Libro`; se definen las propiedades (*atributos*) en el constructor y se le asignan los *métodos* `alquilar()` y `devolver()`.
+
+[source, javaScript]
+----
+class Libro {
+    constructor(titulo, autor, disponible = true) {
+        this.titulo = titulo;
+        this.autor = autor;
+        this.disponible = disponible;
+    }
+
+    alquilar() {
+        if (this.disponible) {
+            this.disponible = false;
+            console.log(`${this.titulo} alquilado.`);
+        } else {
+            console.log(`${this.titulo} no está disponible.`);
+        }
+    }
+
+    devolver() {
+        this.disponible = true;
+        console.log(`${this.titulo} devuelto.`);
+    }
+}
+----
+
+==== Objetos
+
+Un objeto es una instancia de una clase. Los atributos y métodos de los objetos están definidos por su clase. Siguiendo el ejemplo anterior se crea el objeto `libro1`, que es una nueva instancia de la clase `Libro`:
+
+[source, javaScript]
+----
+let libro1 = new Libro("17 segundo", "Krimen Uribe");
+libro1.alquilar();  // 17 segundo alquilado.
+libro1.devolver(); // 17 segundo devuelto.
+----
+
+==== Herencia
+
+La herencia permite crear una clase que deriva de otra, así, esta nueva clase adquiere sus propiedades y métodos. La clase que se hereda se llama *superclase* y la clase heredada *subclase*. En el siguiente ejemplo la clase `Perro` hereda la clase `Animal`.
+
+[source, javaScript]
+----
+class Animal {
+    constructor(nombre) {
+        this.nombre = nombre;
+    }
+
+    hablar() {
+        console.log("El animal hace un sonido.");
+    }
+}
+
+class Perro extends Animal {
+    constructor(nombre, raza) {
+        super(nombre); // Llamada al constructor de la clase base
+        this.raza = raza;
+    }
+
+    hablar() {
+        console.log("El perro ladra.");
+    }
+}
+
+
+let miPerro = new Perro("pintto", "seter");
+miPerro.hablar(); // El perro ladra.
+----
+
+=== Polimorfismo
+
+La programación orientata a objetos permite el polimorfismo, es decir, permite que diferentes clases tengan métodos con el mismo nombre pero diferente comportamiento. Siguiendo con el ejemplo anterior de animales, se define la clase `Gato`, que también contiene el método `hablar()`.
+
+[source, javaScript]
+----
+class Gato extends Animal {
+    hablar() {
+        console.log("El gato maúlla.");
+    }
+}
+
+let miGato = new Perro("mixi", "esfinge");
+ 
+
+miPerro.hablar(); // El perro ladra.
+miGato.hablar(); // El gato maúlla.
+----
+
+== ¿Qué es una promesa en JS?
+
+Una promesa es un objeto que representa el éxito o el fracaso de una operación asíncrona. Se proporciona un resultado si la función ha sido exitosa y una razón del error cuando la función fracasa.
+
+Al trabajar de una manera asíncrona, las promesas permiten manejar procesos que ocurren en paralelo, es decir, no hace falta que un proceso termine para seguir con el siguiente.
+
+La promesa puede estar en tres estados:
+
+* *Pendiente*: el proceso se está ejecutando, la promesa nos ha resuelto
+* *Cumplida*: el proceso ha terminado con éxito, devuelve un resultado
+* *Rechazada*: el proceso ha fracasado, devuelve  el error
+
+A la hora de escribir las promesas se emplean `resolve()` y `reject()`. La primera se usa cuando la operación ha sido exitosa mientras que la segunda se utiliza cunado se da un error.
+
+[source, javaScript]
+----
+let miPromesa = new Promise(function(resolve, reject) {
+    // código asíncrono
+
+    // Si el proceso es exitoso:
+    resolve("¡Operación exitosa!");
+
+    // Si el proceso fracasa:
+    reject("Hubo un error.");
+});
+
+----
+Para interactuar con los resultados de las promesas, se utilizan los siguientes métodos:
+
+* `then()`: es el método que se usa cuando se cumple la promesa, cuando se cumple el proceso con éxito
+* `catch()`: es el método que se usa cuando se da un error, es decir, cuando la promesa es rechazada
+* `finally()`: es opcional y se ejecuta independientemente si el proceso ha sido exitoso o no. Es útil para saber cuando termina un proceso y para ejecutar código de limpieza
+
+[source, javaScript]
+----
+miPromesa
+    .then(function(resultado) {
+        console.log("Proceso exitoso:", resultado);
+    })
+    .catch(function(error) {
+        console.log("Ha ocurrido un error:", error);
+    })
+    .finally(function() {
+        console.log("Proceso finalizado.");
+    });
+----
+
+En el siguiente ejemplo se crea una función que devuelve una promesa. Dentro de esta se establece un retraso de 2 segundos. Si la variable `exito` es `true` se resuelve la promesa con un mensaje de éxito, mientras que si la variable es `false` se rechaza la promesa. Se usa `then()` para manejar el éxito y `catch()` para el fracaso. 
+
+[source, javaScript]
+----
+function miPromesa() {
+    return new Promise(function(resolve, reject) {
+        let exito = true;
+
+        setTimeout(function() {
+            if (exito) {
+                resolve("Proceso exitoso");
+            } else {
+                reject("Ha ocurrido un error");
+            }
+        }, 2000); 
+    });
+}
+
+miPromesa()
+    .then(function(resultado) {
+        console.log(resultado);  // Si éxito
+    })
+    .catch(function(error) {
+        console.log(error);  // Si fracaso
+    });
+----
+
+En el caso de que tengamos varias promesas para comprobar, se puede realizar una agrupación de promesas. Como ejemplo, tenemos dos promesas que se ejecutan cuando un usuario hace login en una aplicación. Con `Promise.all()` se consigue realizar la agrupación de las promesas.
+
+[source, javaScript]
+----
+const saludo = new Promise((resolve, reject) => {
+    resolve('Hola');
+    reject ('Oops, halgo ha ido mal');
+});
+const actualizar = new Promise((resolve, reject) => {
+    resolve('Actualizando login...');
+    reject ('Error al actualizar');
+});
+
+const loginActivities = Promise.all([saludo, actualizar]);
+
+loginActivities.then(resultado => {
+    resultado.forEach( actividad => {
+        console.log(actividad);
+    })
+})
+----
+
+A la hora de trabajar con APIs, se utiliza `fetch()`, que devuelve una promesa sin necesidad de declararla. Esta promesa se resuelve con la respuesta a la solicitud. En el siguiente ejemplo se almacena la promesa creada con `fetch()` en `postPromise`, después se define la interacción de la promesa con `then()` y `catch()`.
+
+[source, javaScript]
+----
+const postsPromise = fetch('https://jsonplaceholder.typicode.com/todos/')
+
+postsPromise
+    .then(data => data.json())
+    .catch(err => {
+        console.error(err);
+    });
+
+
+----
+
+Una manera más moderna de trabajar con promesas es usando `async` y `await`. 
+
+* `async` convierte una función en una función que devuelve una promesa
+* `await` permite esperar el resultado de una promesa sin utilizar `then()`
+
+A continuación se modifica el ejemplo anterior para ejecutarlo con `async`/`await`. Dentro de la función, el proceso esperará a que termine el método `saludo()` para seguir con `actualizar()`.
+
+[source, javaScript]
+----
+const saludo = new Promise((resolve, reject) => {
+    resolve('Hola');
+    reject ('Oops, halgo ha ido mal');
+});
+const actualizar = new Promise((resolve, reject) => {
+    resolve('Actualizando login...');
+    reject ('Error al actualizar');
+});
+
+async function loginUsuario() {
+    const resultadoSaludo = await saludo();
+    console.log(resultadoSaludo);
+    const resultadoActualizar = await actualizar();
+    console.log(resultadoActualizar);
+}
+loginUsuario();
+----
+
+== ¿Qué hacen async y await por nosotros?
+
+`async` y `await` permiten trabajar con operaciones asíncronas, es decir con operaciones que no se ejecutan de inmediato (ej. lectura de archivos o peticiones http).
+
+==== `async`
+
+Se usa para *declarar* una función como asíncrona. Dentro de esta función se puede usar `await` para esperar el resultado de una promesa.
+
+Al usar `async`, JavaScript automáticamente convierte la función en una promesa; de esta manera, si la función devuelve un valor se da la promesa como exitosa. Ejemplo: 
+
+[source, javaScript]
+----
+async function saludar() {
+  return "Hola!";
+}
+
+saludar().then(respuesta => console.log(respuesta));  // Hola!
+----
+
+==== `await`
+
+Se utiliza para *esperar* el resultado de una promesa. El código que se está ejecutando se detiene al llegar a un `await` hasta que se resuelva o falle la promesa. Gracias a esto el código es más fácil de leer, ya que elimina la necesidad de utilizar `then()` y `catch()`. Ejemplo:
+
+[source, javaScript]
+----
+async function obtenerDatos() {
+  let respuesta = await fetch('https://api.example.com/data'); // se detiene la ejecución para obtener los datos de una API
+  let datos = await respuesta.json(); // se espera hasta comvertir los datos a formato JSON
+  return datos;
+}
+
+obtenerDatos().then(data => console.log(data));
+----
+
+==== Ejemplo `async`/`await`
+
+En la combinación de `async` y `await` se suele emplear el bloque `try/catch` para capturar cualquier error que se pueda dar a lo largo del proceso. 
+
+En el siguiente ejemplo se recojen los datos de una API y se emplea `await` para convertir los datos a JSON. Una vez el proceso ha terminado, se da el resultado exitoso. Si durante el proceso se da algún error, el bloque `catch()` recogera ese error y dará la promesa como fallida.
+
+[source, javaScript]
+----
+async function queryApis() {
+    try {
+    const postsPromise = fetch('https://jsonplaceholder.typicode.com/posts');
+    const posts = await postsPromise.then(res => res.json());
+    console.log(posts);
+    } catch(err){
+        console.log(err);
+        console.log('Ha ocurrido un error');
+    };
+}
+
+queryApis();
+----
