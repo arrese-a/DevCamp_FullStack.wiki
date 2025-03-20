@@ -319,7 +319,7 @@ Ejemplo función en una línea:
 
 [source, javaScript]
 ----
-const greeting = (nombre) => return `Hola, ${nombre}`;
+const greeting = (nombre) => {return `Hola, ${nombre}`;}
 
 console.log(greeting('Ainhoa')); // Hola, Ainhoa
 ----
